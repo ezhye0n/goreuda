@@ -74,6 +74,7 @@ button, input, select, textarea { font-family: "Noto Sans KR", sans-serif; font-
   flex-grow: 1;
   border: none;
   font-size: 16px;
+  outline: none;
 }
 .search-box button {
   width: 24px;
@@ -201,11 +202,11 @@ button, input, select, textarea { font-family: "Noto Sans KR", sans-serif; font-
   position: absolute;
   top: 0;
   left: 0;
-  padding: 4px 8px;
-  background-color: #6B3FA0;
-  color: #FFFFFF;
+  padding: 4px 10px;
+  background-color: #45304E;
+  color: #f9eefe;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 400;
 }
 
 .wish-btn {
@@ -314,6 +315,7 @@ button, input, select, textarea { font-family: "Noto Sans KR", sans-serif; font-
   border: 1px solid #E5E5E5;
   border-radius: 4px;
   background-color: #FFFFFF;
+  outline: none;
 }
 .select-box { width: 240px; }
 

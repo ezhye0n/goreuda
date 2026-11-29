@@ -241,7 +241,7 @@ function makeCard(product, note) {
   html += '<a href="' + link + '" class="card-thumb">';
   html += '<img src="' + product.image + '" alt="' + product.alt + '">';
   if (product.rank >= BEST_RANK) {
-    html += '<span class="best-badge">베스트셀러</span>';
+    html += '<span class="best-badge">best</span>';
   }
   html += '</a>';
   html += '<button type="button" class="' + wishClass + '" data-id="' + product.id + '" aria-pressed="' + pressed + '" aria-label="' + product.name + ' 찜하기" onclick="clickWish(this)">' + heartOff + heartOn + '</button>';
