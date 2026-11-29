@@ -74,6 +74,23 @@
           <ul class="order-list" id="order-list"></ul>
         </section>
 
+        <div class="gift-people-row"></div>
+        <!-- 보내는 사람 -->
+        <section class="gift-block">
+          <h2 class="gift-block-title">보내는 사람</h2>
+          <div class="form-row">
+            <label for="sender-name">이름 <span class="required">*</span></label>
+            <input type="text" id="sender-name" class="input-box" placeholder="보내시는 분의 이름을 입력해 주세요.">
+            <p class="error-text" id="sender-name-error" style="display: none;">이름을 입력하세요.</p>
+          </div>
+          <div class="form-row">
+            <label for="sender-phone">휴대폰 번호 <span class="required">*</span></label>
+            <input type="tel" id="sender-phone" class="input-box" placeholder="휴대폰 번호('-' 제외)를 입력해 주세요.">
+            <p class="error-text" id="sender-phone-empty-error" style="display: none;">휴대폰 번호를 입력해 주세요.</p>
+            <p class="error-text" id="sender-phone-error" style="display: none;">올바른 형식으로 입력해 주세요.</p>
+          </div>
+        </section>
+
         <!-- 받는 사람 -->
         <section class="gift-block">
           <h2 class="gift-block-title">받는 사람</h2>

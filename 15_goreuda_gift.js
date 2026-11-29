@@ -110,41 +110,62 @@ function setError(inputSelector, errorSelector, hasError) {
   }
 }
 
-// 버튼 활성화 할지 비활성화 할지 검사
-function updateSubmitBtn() {
-  const name = document.querySelector("#receiver-name").value;
-  const phone = document.querySelector("#receiver-phone").value;
-
-  const isAllValid = (name !== "") && isPhone(phone) ;
-  document.querySelector("#submit-btn").disabled = !isAllValid; //조건이 만족하지 않으면 비활성화
+// 이름과 휴대폰 번호 올바른지 검사
+function isPersonValid(nameId, phoneId) {
+  const name = document.querySelector(nameId).value;
+  const phone = document.querySelector(phoneId).value;
+  return (name !== "") && isPhone(phone);
 }
 
-// 이름 칸을 선택했다가 뗄 때마다 검사
-document.querySelector("#receiver-name").addEventListener("blur", function () {
-  const name = document.querySelector("#receiver-name").value;
-  setError("#receiver-name", "#name-error", name === "");
-});
+// 버튼 활성화 할지 비활성화 할지 검사
+function updateSubmitBtn() {
+  const isAllValid = isPersonValid("#sender-name", "#sender-phone") && isPersonValid("#receiver-name", "#receiver-phone");
+  document.querySelector("#submit-btn").disabled = !isAllValid;
+}
 
-// 휴대폰 칸을 선택했다가 뗄 때마다 검사
-document.querySelector("#receiver-phone").addEventListener("blur", function () {
-  const phone = document.querySelector("#receiver-phone").value;
+// 이름 칸 blur 검사 공통 함수
+function checkNameBlur(inputSelector, errorSelector) {
+  const name = document.querySelector(inputSelector).value;
+  setError(inputSelector, errorSelector, name === "");
+}
 
-  // 에러 두 개 겹치지 않게 먼저 둘 다 숨기기 
-  hideElement("#phone-empty-error");
-  hideElement("#phone-error");
+// 휴대폰 칸 blur 검사 공통 함수
+function checkPhoneBlur(inputSelector, emptyErrorSelector, formatErrorSelector) {
+  const phone = document.querySelector(inputSelector).value;
+
+  hideElement(emptyErrorSelector);
+  hideElement(formatErrorSelector);
 
   if (phone === "") {
-    setError("#receiver-phone", "#phone-empty-error", true);
+    setError(inputSelector, emptyErrorSelector, true);
   } else if (!isPhone(phone)) {
-    setError("#receiver-phone", "#phone-error", true);
+    setError(inputSelector, formatErrorSelector, true);
   } else {
-    document.querySelector("#receiver-phone").className = "input-box"; // 정상일 때는 에러 클래스 제거
+    document.querySelector(inputSelector).className = "input-box";
   }
+}
+
+// 보내는 사람 blur 검사
+document.querySelector("#sender-name").addEventListener("blur", function () {
+  checkNameBlur("#sender-name", "#sender-name-error");
+});
+document.querySelector("#sender-phone").addEventListener("blur", function () {
+  checkPhoneBlur("#sender-phone", "#sender-phone-empty-error", "#sender-phone-error");
+});
+
+// 받는 사람 blur 검사
+document.querySelector("#receiver-name").addEventListener("blur", function () {
+  checkNameBlur("#receiver-name", "#name-error");
+});
+document.querySelector("#receiver-phone").addEventListener("blur", function () {
+  checkPhoneBlur("#receiver-phone", "#phone-empty-error", "#phone-error");
 });
 
 // 입력할 때마다 실시간으로 버튼 상태 바꾸기
-document.querySelector("#receiver-name").addEventListener("input", updateSubmitBtn);
-document.querySelector("#receiver-phone").addEventListener("input", updateSubmitBtn);
+const checkIds = ["#sender-name", "#sender-phone", "#receiver-name", "#receiver-phone"];
+for (let i = 0; i < checkIds.length; i++) {
+  document.querySelector(checkIds[i]).addEventListener("input", updateSubmitBtn);
+}
 
 // 카드 고르는 버튼
 function showCards() {

@@ -49,6 +49,7 @@
 .order-item-info strong { display: block; font-size: 16px; font-weight: 400; color: #222222; }
 .order-item-price { font-weight: 700; }
 
+
 /* 입력칸 받는 칸인데 공통css의 입력 칸 덮어쓰고 밑줄로 수정 */
 .gift-block .input-box,
 .gift-block .select-box { 
@@ -70,7 +71,7 @@
 .gift-block .input-box:focus,
 .gift-block .select-box:focus {
   outline: none;
-  border-bottom-color: #6B3FA0;
+  border-bottom: 2px solid #6B3FA0;
 }
 
 /* 카드 고르는 칩 */
